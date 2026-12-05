@@ -24,6 +24,7 @@ from .managers_db import BGPDataBaseMgr
 from .managers_intf import InterfaceMgr
 from .managers_setsrc import ZebraSetSrc
 from .managers_static_rt import StaticRouteMgr
+from .managers_pac_ra import PacRouterAdvertMgr, PAC_IPV6_ROUTED_PORT_TABLE_NAME
 from .managers_rm import RouteMapMgr
 from .managers_device_global import DeviceGlobalCfgMgr
 from .managers_chassis_app_db import ChassisAppDbMgr
@@ -111,6 +112,8 @@ def do_work():
         # Static Route Managers
         StaticRouteMgr(common_objs, "CONFIG_DB", "STATIC_ROUTE"),
         StaticRouteMgr(common_objs, "APPL_DB", "STATIC_ROUTE"),
+        # Router advertisements on PAC tenant ports turned into routed ports
+        PacRouterAdvertMgr(common_objs, "STATE_DB", PAC_IPV6_ROUTED_PORT_TABLE_NAME),
         # Route Advertisement Managers
         AdvertiseRouteMgr(common_objs, "STATE_DB", swsscommon.STATE_ADVERTISE_NETWORK_TABLE_NAME),
         RouteMapMgr(common_objs, "APPL_DB", swsscommon.APP_BGP_PROFILE_TABLE_NAME),
