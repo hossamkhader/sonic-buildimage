@@ -512,7 +512,7 @@ int read_from_connection(int socket, char *buf, unsigned int buf_len,
 		AUTHMGR_EVENT_TRACE (AUTHMGR_TRACE_CLIENT, 0, 
              "fd: %d Let's try to recv() %zd bytes... ", socket, len_to_receive);
 		
-        received_count = recv(socket, buf_ptr, len_to_receive, NULL);
+        received_count = recv(socket, buf_ptr, len_to_receive, 0);
 		
         if (received_count < 0) {
 			if (errno == EAGAIN || errno == EWOULDBLOCK) {
