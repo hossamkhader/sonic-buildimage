@@ -241,6 +241,9 @@ extern  BOOL pacCfgIntfClientUnblock(char *interface,  uchar8 *mac_addr, int vla
 /* Set port PVID */
 extern RC_t pacCfgPortPVIDSet(char *interface, int pvid);
 
+/* Non-zero when a PAC IPv6 profile is bound to the interface (pacoper). */
+extern int PacIpv6ProfileBound(uint32 intIfNum);
+
 /* Get port PVID */
 extern RC_t pacCfgPortPVIDGet(char *interface, int *pvid);
 
