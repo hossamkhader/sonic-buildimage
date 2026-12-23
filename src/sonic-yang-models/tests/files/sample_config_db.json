@@ -2236,7 +2236,10 @@
                 "supp_system_capabilities_tlv": "false",
                 "mgmt_addr_interface": "Loopback0",
                 "system_name": "sonic",
-                "system_description": "sonic-system"
+                "system_description": "sonic-system",
+                "custom_tlvs": [
+                    "vendor-serial"
+                ]
             }
         },
         "LLDP_CUSTOM_TLV": {
@@ -2250,7 +2253,10 @@
         "LLDP_PORT": {
             "Ethernet0": {
                 "mode": "TRANSMIT",
-                "enabled": "true"
+                "enabled": "true",
+                "custom_tlvs": [
+                    "vendor-serial"
+                ]
             }
         },
         "FEATURE": {

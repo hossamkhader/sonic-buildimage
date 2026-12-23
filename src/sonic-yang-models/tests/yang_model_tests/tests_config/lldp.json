@@ -292,5 +292,139 @@
                 ]
             }
         }
+    },
+    "LLDP_CUSTOM_TLV_TEST_ATTACHED": {
+        "sonic-port:sonic-port": {
+            "sonic-port:PORT": {
+                "PORT_LIST": [
+                    {
+                        "name": "Ethernet0",
+                        "alias": "eth0",
+                        "lanes": "0,1,2,3",
+                        "speed": "100000"
+                    }
+                ]
+            }
+        },
+        "sonic-lldp:sonic-lldp": {
+            "sonic-lldp:LLDP_CUSTOM_TLV": {
+                "LLDP_CUSTOM_TLV_LIST": [
+                    {
+                        "name": "site.id",
+                        "oui": "00:90:69",
+                        "oui_subtype": "1",
+                        "value": "0a"
+                    },
+                    {
+                        "name": "rack-id",
+                        "oui": "00:90:69",
+                        "oui_subtype": "2",
+                        "value": "0a"
+                    }
+                ]
+            },
+            "sonic-lldp:LLDP": {
+                "GLOBAL": {
+                    "custom_tlvs": [
+                        "site.id"
+                    ]
+                }
+            },
+            "sonic-lldp:LLDP_PORT": {
+                "LLDP_PORT_LIST": [
+                    {
+                        "ifname": "Ethernet0",
+                        "custom_tlvs": [
+                            "rack-id"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "LLDP_CUSTOM_TLV_TEST_GLOBAL_UNDEFINED": {
+        "sonic-lldp:sonic-lldp": {
+            "sonic-lldp:LLDP_CUSTOM_TLV": {
+                "LLDP_CUSTOM_TLV_LIST": [
+                    {
+                        "name": "site-id",
+                        "oui": "00:90:69",
+                        "oui_subtype": "1",
+                        "value": "0a"
+                    }
+                ]
+            },
+            "sonic-lldp:LLDP": {
+                "GLOBAL": {
+                    "custom_tlvs": [
+                        "missing"
+                    ]
+                }
+            }
+        }
+    },
+    "LLDP_CUSTOM_TLV_TEST_PORT_UNDEFINED": {
+        "sonic-port:sonic-port": {
+            "sonic-port:PORT": {
+                "PORT_LIST": [
+                    {
+                        "name": "Ethernet0",
+                        "alias": "eth0",
+                        "lanes": "0,1,2,3",
+                        "speed": "100000"
+                    }
+                ]
+            }
+        },
+        "sonic-lldp:sonic-lldp": {
+            "sonic-lldp:LLDP_CUSTOM_TLV": {
+                "LLDP_CUSTOM_TLV_LIST": [
+                    {
+                        "name": "site-id",
+                        "oui": "00:90:69",
+                        "oui_subtype": "1",
+                        "value": "0a"
+                    }
+                ]
+            },
+            "sonic-lldp:LLDP_PORT": {
+                "LLDP_PORT_LIST": [
+                    {
+                        "ifname": "Ethernet0",
+                        "custom_tlvs": [
+                            "missing"
+                        ]
+                    }
+                ]
+            }
+        }
+    },
+    "LLDP_CUSTOM_TLV_TEST_INVALID_NAME": {
+        "sonic-lldp:sonic-lldp": {
+            "sonic-lldp:LLDP_CUSTOM_TLV": {
+                "LLDP_CUSTOM_TLV_LIST": [
+                    {
+                        "name": "a,b",
+                        "oui": "00:90:69",
+                        "oui_subtype": "1",
+                        "value": "0a"
+                    }
+                ]
+            }
+        }
+    },
+    "LLDP_CUSTOM_TLV_TEST_VALUE_TOO_LONG": {
+        "sonic-lldp:sonic-lldp": {
+            "sonic-lldp:LLDP_CUSTOM_TLV": {
+                "LLDP_CUSTOM_TLV_LIST": [
+                    {
+                        "name": "long",
+                        "oui": "00:90:69",
+                        "oui_subtype": "1",
+                        "value": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+                    }
+                ]
+            }
+        }
     }
 }

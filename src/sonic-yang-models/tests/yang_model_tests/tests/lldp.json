@@ -55,5 +55,28 @@
         "desc": "LLDP custom TLV with oui_subtype out of range",
         "eStrKey": "Bounds",
         "eStr": ["oui_subtype"]
+    },
+    "LLDP_CUSTOM_TLV_TEST_ATTACHED": {
+        "desc": "LLDP custom TLVs selected globally and on a port"
+    },
+    "LLDP_CUSTOM_TLV_TEST_GLOBAL_UNDEFINED": {
+        "desc": "LLDP global table selecting an undefined custom TLV",
+        "eStrKey": "LeafRef"
+    },
+    "LLDP_CUSTOM_TLV_TEST_PORT_UNDEFINED": {
+        "desc": "LLDP port table selecting an undefined custom TLV",
+        "eStrKey": "LeafRef"
+    },
+    "LLDP_CUSTOM_TLV_TEST_INVALID_NAME": {
+        "desc": "LLDP custom TLV with a comma in its name",
+        "eStr": [
+            "Invalid TLV name"
+        ]
+    },
+    "LLDP_CUSTOM_TLV_TEST_VALUE_TOO_LONG": {
+        "desc": "LLDP custom TLV with a value of more than 507 bytes",
+        "eStr": [
+            "Invalid TLV value, expected at most 507 bytes"
+        ]
     }
 }
