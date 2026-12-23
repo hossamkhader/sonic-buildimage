@@ -48,9 +48,9 @@ LLDPD_CONF_PATH = "/etc/lldpd.conf"
 
 # Definitions of organizationally specific TLVs (sonic-lldp.yang).
 CFG_LLDP_CUSTOM_TLV_TABLE_NAME = "LLDP_CUSTOM_TLV"
-# Leaf-list of TLV names in LLDP|GLOBAL and LLDP_PORT. CONFIG_DB marks
-# leaf-list fields with a trailing '@' and joins the values with ','.
-CUSTOM_TLVS_FIELD = "custom_tlvs@"
+# Leaf-list of TLV names in LLDP|GLOBAL and LLDP_PORT. CONFIG_DB joins the values
+# with ',' and marks the field with a trailing '@', which swsscommon removes.
+CUSTOM_TLVS_FIELD = "custom_tlvs"
 
 
 def hex_bytes_for_lldpcli(value):

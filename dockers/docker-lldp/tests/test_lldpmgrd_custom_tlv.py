@@ -164,7 +164,7 @@ class TestCustomTlvSync(TestCase):
         self.mgr.lldp_process_custom_tlv_event(name, "SET", list(fields.items()))
 
     def select(self, port_name, *names):
-        self.mgr.lldp_process_custom_tlv_selection(port_name, "SET", [("custom_tlvs@", ",".join(names))])
+        self.mgr.lldp_process_custom_tlv_selection(port_name, "SET", [("custom_tlvs", ",".join(names))])
 
     def assertAdvertised(self, **expected):
         for port_name, tlvs in expected.items():
@@ -283,7 +283,7 @@ class TestCustomTlvSync(TestCase):
 
 
 class TestTlvOnlyPortFollowsGlobalStatus(TestCase):
-    FVP = [("custom_tlvs@", "a")]
+    FVP = [("custom_tlvs", "a")]
 
     def setUp(self):
         self.mgr = lldpmgrd.LldpManager("test")
