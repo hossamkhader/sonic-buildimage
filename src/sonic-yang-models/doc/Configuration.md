@@ -51,6 +51,7 @@
   * [Kubernetes Master](#kubernetes-master)
   * [L2 Neighbors](#l2-neighbors)
   * [L3 Interfaces](#l3-interfaces)
+  * [LLDP](#lldp)
   * [Loopback Interface](#loopback-interface)
   * [LOSSLESS_TRAFFIC_PATTERN](#LOSSLESS_TRAFFIC_PATTERN)
   * [Memory Statistics](#memory-statistics)
@@ -1927,6 +1928,44 @@ but otherwise this is simply an example of how IP addresses may be configured.
     },
     "VLAN_SUB_INTERFACE": {
         "Ethernet4.1|10.0.0.2/31": {}
+    }
+}
+```
+
+### LLDP
+
+Organizationally specific (type 127) TLVs are defined in the
+**LLDP_CUSTOM_TLV** table. A TLV is advertised only where its name is listed in
+**custom_tlvs**: on all ports when it is in **LLDP|GLOBAL**, or on one port, in
+addition to the global ones, when it is in **LLDP_PORT**. A port entry without
+**enabled** and **mode** follows the global values.
+
+`oui` is three colon separated hex bytes, `oui_subtype` is 0-255 and the
+optional `value` is at most 507 bytes of contiguous hex.
+
+```
+{
+    "LLDP_CUSTOM_TLV": {
+        "site-id": {
+            "oui": "00:11:22",
+            "oui_subtype": "2",
+            "value": "0a"
+        },
+        "rack-id": {
+            "oui": "00:11:22",
+            "oui_subtype": "1",
+            "value": "48656c6c6f"
+        }
+    },
+    "LLDP": {
+        "GLOBAL": {
+            "custom_tlvs": ["site-id"]
+        }
+    },
+    "LLDP_PORT": {
+        "Ethernet0": {
+            "custom_tlvs": ["rack-id"]
+        }
     }
 }
 ```

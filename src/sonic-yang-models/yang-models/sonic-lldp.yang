@@ -34,8 +34,9 @@ module sonic-lldp {
 
     revision 2026-12-01 {
         description
-            "Add LLDP_CUSTOM_TLV table for globally advertised
-            organizationally specific TLVs.";
+            "Add LLDP_CUSTOM_TLV table defining organizationally specific
+            TLVs, and custom_tlvs in LLDP|GLOBAL and LLDP_PORT to select
+            the ones that are advertised.";
     }
 
     revision 2021-07-08 {
@@ -60,6 +61,14 @@ module sonic-lldp {
             description
                 "RX/TX mode for LLDP frames";
         }
+    }
+
+    typedef custom_tlv_ref {
+        type leafref {
+            path "/slldp:sonic-lldp/slldp:LLDP_CUSTOM_TLV/slldp:LLDP_CUSTOM_TLV_LIST/slldp:name";
+        }
+        description
+            "Reference to a custom TLV definition.";
     }
 
     container sonic-lldp {
@@ -145,14 +154,21 @@ module sonic-lldp {
                         "Suppress sending of System Capabilities TLV in LLDP frames";
                 }
 
+                leaf-list custom_tlvs {
+                    type custom_tlv_ref;
+                    description
+                        "Custom TLVs advertised on all LLDP enabled ports.";
+                }
+
                 uses lldp_mode_config;
             }
         }
 
         container LLDP_CUSTOM_TLV {
             description
-                "Globally advertised organizationally specific (type 127)
-                LLDP TLVs. Applied with 'lldpcli configure lldp custom-tlv'.";
+                "Definitions of organizationally specific (type 127) LLDP
+                TLVs. A TLV is advertised only where it is referenced by
+                custom_tlvs in LLDP|GLOBAL or LLDP_PORT.";
 
             list LLDP_CUSTOM_TLV_LIST {
                 key "name";
@@ -160,6 +176,9 @@ module sonic-lldp {
                 leaf name {
                     type string {
                         length "1..64";
+                        pattern '[a-zA-Z0-9_.\-]+' {
+                            error-message "Invalid TLV name, expected letters, digits, '_', '.' or '-'.";
+                        }
                     }
                     description
                         "Administrative name of the custom TLV. It is not sent
@@ -194,6 +213,9 @@ module sonic-lldp {
 
                 leaf value {
                     type string {
+                        length "2..1014" {
+                            error-message "Invalid TLV value, expected at most 507 bytes.";
+                        }
                         pattern '([0-9a-fA-F]{2})+' {
                             error-message "Invalid TLV value, expected contiguous hex bytes.";
                         }
@@ -214,6 +236,13 @@ module sonic-lldp {
                     }
                     description
                         "Reference of port on which LLDP to be configured.";
+                }
+
+                leaf-list custom_tlvs {
+                    type custom_tlv_ref;
+                    description
+                        "Custom TLVs advertised on this port in addition to
+                        the ones in LLDP|GLOBAL.";
                 }
 
                 uses lldp_mode_config;
